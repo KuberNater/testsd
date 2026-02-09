@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
 import "@repo/ui/globals.css";
+import { Afacad } from "next/font/google"
+import { ThemeProvider } from "@/components/theme-provider";
+
+const font = Afacad({
+  subsets: ['latin'],
+  variable: '--font-afacad',
+})
 
 
 export const metadata: Metadata = {
@@ -13,11 +20,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`antialiased`}
+        className={` ${font.className} antialiased`}
       >
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
