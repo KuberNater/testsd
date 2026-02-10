@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Bolt Shell API Docs",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
