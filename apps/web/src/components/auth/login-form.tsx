@@ -15,13 +15,21 @@ import Link from "next/link"
 
 const LoginForm = () => {
     const router = useRouter()
-    const [loading, setLoading] = useState<boolean>(false)
     const { register, handleSubmit, formState: { errors }, watch, reset } = useForm<LoginValidationType>({
         resolver: zodResolver(LOGIN_FVALIDATION)
     })
 
     const onSubmit = (data: LoginValidationType) => {
         console.log(`This is the data :  ${data}`)
+        // Signing in the user
+        authClient.signIn.email({
+            email: data.email,
+            password: data.password,
+            callbackURL: "http://localhost:3001"
+        }).then(() => {
+            reset()
+            router.push("/")
+        })
     }
     return (
         <MaxWidth className="w-full flex flex-col items-center justify-center gap-6">
@@ -65,7 +73,14 @@ const LoginForm = () => {
                         <Button type="submit" className="w-full cursor-pointer  text-base font-semibold mb-2">
                             Login
                         </Button>
-                        <Button variant="outline" type="button" className="w-full cursor-pointer flex items-center justify-center gap-2">
+                        <Button
+                            onClick={() => {
+                                authClient.signIn.social({
+                                    provider: "github",
+                                    callbackURL: "http://localhost:3001"
+                                })
+                            }}
+                            variant="outline" type="button" className="w-full cursor-pointer flex items-center justify-center gap-2">
                             Login with Github
                         </Button>
                     </CardFooter>
