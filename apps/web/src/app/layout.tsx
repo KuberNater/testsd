@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@repo/ui/globals.css";
 import { Afacad } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "@repo/ui/components/sonner";
 
 const font = Afacad({
   subsets: ['latin'],
@@ -30,6 +31,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <Toaster />
           {children}
         </ThemeProvider>
       </body>

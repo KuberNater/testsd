@@ -11,6 +11,7 @@ import { useForm } from "react-hook-form"
 import { LOGIN_FVALIDATION, LoginValidationType } from "@/types/auth/auth.types"
 import { zodResolver } from "@hookform/resolvers/zod"
 import Link from "next/link"
+import { toast } from "sonner"
 
 
 const LoginForm = () => {
@@ -20,16 +21,18 @@ const LoginForm = () => {
     })
 
     const onSubmit = (data: LoginValidationType) => {
-        console.log(`This is the data :  ${data}`)
         // Signing in the user
-        authClient.signIn.email({
-            email: data.email,
-            password: data.password,
-            callbackURL: "http://localhost:3001"
-        }).then(() => {
-            reset()
+        try {
+            authClient.signIn.email({
+                email: data.email,
+                password: data.password,
+                callbackURL: "http://localhost:3001"
+            })
+            toast.success("User logged in successfully")
             router.push("/")
-        })
+        } catch (error) {
+            toast.error("Failed to login user")
+        }
     }
     return (
         <MaxWidth className="w-full flex flex-col items-center justify-center gap-6">
@@ -81,7 +84,7 @@ const LoginForm = () => {
                                 })
                             }}
                             variant="outline" type="button" className="w-full cursor-pointer flex items-center justify-center gap-2">
-                            Login with Github
+                            Continue with Github
                         </Button>
                     </CardFooter>
                 </form>
